@@ -1,0 +1,33 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "architectures": ["SCMP_ARCH_X86_64", "SCMP_ARCH_X86", "SCMP_ARCH_X32"],
+  "syscalls": [
+    {
+      "names": [
+        "read", "close", "stat", "fstat", "lstat", "poll", "lseek",
+        "mmap", "mprotect", "munmap", "brk", "rt_sigaction",
+        "rt_sigprocmask", "rt_sigreturn", "ioctl", "pread64",
+        "readv", "access", "select", "sched_yield", "msync",
+        "mincore", "madvise", "dup", "dup2", "nanosleep", "getpid",
+        "exit", "kill", "uname", "fcntl", "getdents", "getcwd",
+        "chdir", "readlink", "umask", "gettimeofday", "getrlimit",
+        "getrusage", "sysinfo", "times", "getuid", "getgid", "geteuid",
+        "getegid", "getgroups", "getpgid", "getsid",
+        "rt_sigpending", "rt_sigtimedwait", "sigaltstack",
+        "statfs", "fstatfs", "getpriority", "prctl", "arch_prctl",
+        "gettid", "getxattr", "lgetxattr", "fgetxattr", "listxattr",
+        "tkill", "time", "futex", "sched_getaffinity",
+        "set_thread_area", "get_thread_area", "epoll_create", "epoll_ctl",
+        "epoll_wait", "getdents64", "set_tid_address", "restart_syscall",
+        "clock_gettime", "clock_getres", "clock_nanosleep", "exit_group",
+        "tgkill", "newfstatat", "readlinkat", "faccessat",
+        "pselect6", "ppoll", "set_robust_list", "get_robust_list",
+        "utimensat", "signalfd", "timerfd_create", "eventfd",
+        "timerfd_gettime", "signalfd4", "eventfd2", "epoll_create1",
+        "dup3", "pipe2", "inotify_init1", "preadv", "epoll_pwait",
+        "getrandom", "statx", "rseq", "faccessat2"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}

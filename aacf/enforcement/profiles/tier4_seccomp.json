@@ -1,0 +1,24 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "architectures": ["SCMP_ARCH_X86_64", "SCMP_ARCH_X86", "SCMP_ARCH_X32"],
+  "syscalls": [
+    {
+      "names": [
+        "exit", "exit_group", "rt_sigreturn",
+        "read", "write", "close",
+        "getpid", "gettid",
+        "clock_gettime", "clock_getres", "time", "gettimeofday",
+        "getuid", "getgid", "geteuid", "getegid",
+        "futex", "nanosleep",
+        "mmap", "mprotect", "munmap", "brk",
+        "getrandom",
+        "restart_syscall",
+        "set_tid_address",
+        "prctl",
+        "rt_sigaction", "rt_sigprocmask", "rt_sigpending",
+        "sigaltstack"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}

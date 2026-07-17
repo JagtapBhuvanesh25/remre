@@ -1,0 +1,84 @@
+version: "3.9"
+
+services:
+  # ─── FastAPI Backend ────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aacf-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./aacf.db:/app/aacf.db
+      - /var/run/docker.sock:/var/run/docker.sock  # Docker-in-Docker for sandbox pool
+    environment:
+      - AACF_DB_URL=sqlite+aiosqlite:///./aacf.db
+      - AACF_API_HOST=0.0.0.0
+      - AACF_API_PORT=8000
+      - AACF_LOG_LEVEL=INFO
+      - AACF_OLLAMA_BASE_URL=http://ollama:11434
+    env_file:
+      - .env
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    command: >
+      sh -c "python scripts/init_db.py && uvicorn aacf.api.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Streamlit Dashboard ────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aacf-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      - AACF_DASHBOARD_API_URL=http://api:8000
+      - AACF_API_KEY=${AACF_API_KEY:-change-me-dev-key}
+    depends_on:
+      - api
+    restart: unless-stopped
+    command: streamlit run dashboard/Home.py --server.port 8501 --server.address 0.0.0.0
+
+  # ─── Ollama (Local LLM) ─────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: aacf-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # Uncomment for GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # ─── Docker Sandbox Network ─────────────────────────────────────────────────
+  # The AACF sandbox containers join this network so they are isolated from host
+  # but the enforcement adapter can manage them.
+
+volumes:
+  ollama_data:
+
+networks:
+  default:
+    name: aacf_default
+  aacf_sandbox_net:
+    name: aacf_sandbox_net
+    driver: bridge
+    internal: true   # No external connectivity from sandboxed containers

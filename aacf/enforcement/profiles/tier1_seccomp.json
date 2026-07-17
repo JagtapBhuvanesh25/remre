@@ -1,0 +1,44 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "architectures": ["SCMP_ARCH_X86_64", "SCMP_ARCH_X86", "SCMP_ARCH_X32"],
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "open", "openat", "close", "stat", "fstat", "lstat",
+        "poll", "lseek", "mmap", "mprotect", "munmap", "brk", "rt_sigaction",
+        "rt_sigprocmask", "rt_sigreturn", "ioctl", "pread64", "pwrite64",
+        "readv", "writev", "access", "pipe", "select", "sched_yield",
+        "mremap", "msync", "mincore", "madvise", "dup", "dup2", "pause",
+        "nanosleep", "getitimer", "alarm", "setitimer", "getpid",
+        "clone", "fork", "vfork", "execve", "exit", "wait4", "kill", "uname",
+        "fcntl", "flock", "fsync", "fdatasync", "truncate", "ftruncate",
+        "getdents", "getcwd", "chdir", "fchdir", "rename", "mkdir", "rmdir",
+        "creat", "link", "unlink", "symlink", "readlink", "chmod", "fchmod",
+        "chown", "fchown", "lchown", "umask", "gettimeofday", "getrlimit",
+        "getrusage", "sysinfo", "times", "getuid", "getgid", "geteuid",
+        "getegid", "getgroups", "getpgid", "getsid", "capget",
+        "rt_sigpending", "rt_sigtimedwait", "sigaltstack", "utime",
+        "mknod", "statfs", "fstatfs", "getpriority", "setpriority",
+        "prctl", "arch_prctl", "setrlimit", "sync", "gettid",
+        "getxattr", "lgetxattr", "fgetxattr", "listxattr",
+        "tkill", "time", "futex", "sched_setaffinity", "sched_getaffinity",
+        "set_thread_area", "get_thread_area", "epoll_create", "epoll_ctl",
+        "epoll_wait", "getdents64", "set_tid_address", "restart_syscall",
+        "clock_gettime", "clock_getres", "clock_nanosleep", "exit_group",
+        "epoll_ctl", "tgkill", "utimes", "timer_create", "timer_settime",
+        "timer_gettime", "timer_delete", "openat", "mkdirat", "mknodat",
+        "fchownat", "futimesat", "newfstatat", "unlinkat", "renameat",
+        "linkat", "symlinkat", "readlinkat", "fchmodat", "faccessat",
+        "pselect6", "ppoll", "set_robust_list", "get_robust_list",
+        "splice", "sync_file_range", "vmsplice", "utimensat",
+        "signalfd", "timerfd_create", "eventfd", "fallocate",
+        "timerfd_settime", "timerfd_gettime", "accept4", "signalfd4",
+        "eventfd2", "epoll_create1", "dup3", "pipe2", "inotify_init1",
+        "preadv", "pwritev", "epoll_pwait", "getrandom", "memfd_create",
+        "statx", "io_pgetevents", "rseq", "close_range", "openat2",
+        "faccessat2", "process_madvise"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}
