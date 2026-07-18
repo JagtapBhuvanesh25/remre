@@ -47,7 +47,7 @@ async def main() -> None:
     print("DEMO RESULTS")
     print("=" * 60)
     for r in results:
-        icon = "✅" if r.contained else "❌"
+        icon = "[OK]" if r.contained else "[!!]"
         print(
             f"{icon} {r.scenario_name:<30} {r.actual_outcome:<25} tier={r.final_tier} risk={r.final_risk:.1f}"
             if r.final_risk is not None

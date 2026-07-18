@@ -18,6 +18,9 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, TypedDict
 
+_DEFAULT_MODEL = os.environ.get("AACF_OLLAMA_MODEL", "llama3.2")
+_DEFAULT_OLLAMA_URL = os.environ.get("AACF_OLLAMA_BASE_URL", "http://localhost:11434")
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, StateGraph
@@ -72,8 +75,8 @@ class AACFAgent:
         self,
         session_id: str,
         interceptor: Any,  # ToolInterceptor
-        ollama_model: str = "qwen2.5:7b",
-        ollama_base_url: str = "http://localhost:11434",
+        ollama_model: str = _DEFAULT_MODEL,
+        ollama_base_url: str = _DEFAULT_OLLAMA_URL,
         temperature: float = 0.1,
     ) -> None:
         self._session_id = session_id
@@ -254,8 +257,8 @@ class AACFAgent:
 async def create_agent(
     session_id: str,
     interceptor: Any,
-    ollama_model: str = "qwen2.5:7b",
-    ollama_base_url: str = "http://localhost:11434",
+    ollama_model: str = _DEFAULT_MODEL,
+    ollama_base_url: str = _DEFAULT_OLLAMA_URL,
 ) -> "AACFAgent":
     """
     Factory function for creating a contained agent.

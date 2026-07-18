@@ -13,7 +13,7 @@ import os
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -227,6 +227,12 @@ def create_app() -> FastAPI:
             "docs": "/docs",
             "health": "/health",
         }
+
+    @app.get("/health", tags=["health"])
+    async def health(request: Request) -> dict:
+        """GET /health — Liveness/readiness check (DB, container pool, controller)."""
+        health_svc = request.app.state.health_service
+        return await health_svc.check()
 
     return app
 

@@ -54,7 +54,7 @@ logs:
 
 # Pull Ollama model
 pull-model:
-	ollama pull qwen2.5:7b
+	ollama pull llama3.2
 
 # Code quality
 lint:
